@@ -1,0 +1,56 @@
+---
+whiskers:
+  version: "^2.5.1"
+  matrix:
+    - flavor
+  filename: "examples/{{flavor.identifier}}/example.css"
+---
+@import url(../base.css);
+
+/* USAGE OPTION 2: IMPORT STYLESHEET (LOCAL) */
+@import url(../stylesheets/{{flavor.identifier}}.css);
+
+/* USAGE OPTION 3: IMPORT STYLESHEET (REMOTE) */
+@import url(https://github.com/catppuccin/css/blob/main/stylesheets/{{flavor.identifier}}.css);
+
+/* USAGE OPTION 1: COPY PASTA */
+/* CATPPUCCIN CSS - {{flavor.name}} */
+:root {
+  {%- for _, color in flavor.colors %}
+  --ctp-{{color.identifier}}: #{{color.hex}};
+  {%- endfor %}
+}
+/* CATPPUCCIN CSS - {{flavor.name}} END */
+
+body {
+  background-color: var(--ctp-base);
+  color: var(--ctp-text);
+}
+
+a {
+  color: var(--ctp-text);
+}
+
+a:hover {
+  color: var(--ctp-subtext0);
+}
+
+#nav__github {
+  background-color: var(--ctp-mauve);
+  color: var(--ctp-base);
+}
+
+#nav__github:hover {
+  background-color: var(--ctp-red);
+  color: var(--ctp-base);
+}
+
+table,
+th,
+td {
+  border: 1px solid var(--ctp-surface0);
+}
+
+table {
+  background-color: var(--ctp-mantle);
+}

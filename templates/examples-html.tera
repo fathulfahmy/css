@@ -1,0 +1,56 @@
+---
+whiskers:
+  version: "^2.5.1"
+  matrix:
+    - flavor
+  filename: "examples/{{flavor.identifier}}/example.html"
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catppuccin CSS - {{flavor.name}}</title>
+
+    <!-- USAGE OPTION 4: LINK STYLESHEET (LOCAL) -->
+    <link rel="stylesheet" href="../stylesheets/{{flavor.identifier}}.css" />
+
+    <!-- USAGE OPTION 5: LINK STYLESHEET (REMOTE) -->
+    <link rel="stylesheet" href="https://github.com/catppuccin/css/blob/main/stylesheets/{{flavor.identifier}}.css" />
+
+    <link rel="stylesheet" href="./example.css" />
+  </head>
+  <body>
+    <nav id="nav__bar">
+      <a href="https://github.com/catppuccin/css" id="nav__title"> Catppuccin CSS </a>
+      <div id="nav__links">
+        <a href="../frappe/example.html">Frappe</a>
+        <a href="../latte/example.html">Latte</a>
+        <a href="../macchiato/example.html">Macchiato</a>
+        <a href="../mocha/example.html">Mocha</a>
+        <a id="nav__github" href="https://github.com/catppuccin/css">Try it now!</a>
+      </div>
+    </nav>
+    <main>
+      <table>
+        <h1>{{flavor.name}}</h1>
+        <thead>
+          <tr>
+            <th>Preview</th>
+            <th>Color</th>
+            <th>HEX</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for _, color in flavor.colors %}
+          <tr>
+            <td style="background-color: var(--ctp-{{color.identifier}})"></td>
+            <td>{{color.name}}</td>
+            <td>#{{color.hex}}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>

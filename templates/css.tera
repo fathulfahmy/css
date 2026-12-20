@@ -1,0 +1,14 @@
+---
+whiskers:
+  version: "^2.5.1"
+  matrix:
+    - flavor
+  filename: "stylesheets/{{flavor.identifier}}.css"
+---
+/* CATPPUCCIN CSS - {{flavor.name}} */
+:root {
+  {%- for _, color in flavor.colors %}
+  --ctp-{{color.identifier}}: #{{color.hex}};
+  {%- endfor %}
+}
+/* CATPPUCCIN CSS - {{flavor.name}} END */

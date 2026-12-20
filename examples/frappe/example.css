@@ -1,0 +1,72 @@
+@import url(../base.css);
+
+/* USAGE OPTION 2: IMPORT STYLESHEET (LOCAL) */
+@import url(../stylesheets/frappe.css);
+
+/* USAGE OPTION 3: IMPORT STYLESHEET (REMOTE) */
+@import url(https://github.com/catppuccin/css/blob/main/stylesheets/frappe.css);
+
+/* USAGE OPTION 1: COPY PASTA */
+/* CATPPUCCIN CSS - Frappé */
+:root {
+  --ctp-rosewater: #f2d5cf;
+  --ctp-flamingo: #eebebe;
+  --ctp-pink: #f4b8e4;
+  --ctp-mauve: #ca9ee6;
+  --ctp-red: #e78284;
+  --ctp-maroon: #ea999c;
+  --ctp-peach: #ef9f76;
+  --ctp-yellow: #e5c890;
+  --ctp-green: #a6d189;
+  --ctp-teal: #81c8be;
+  --ctp-sky: #99d1db;
+  --ctp-sapphire: #85c1dc;
+  --ctp-blue: #8caaee;
+  --ctp-lavender: #babbf1;
+  --ctp-text: #c6d0f5;
+  --ctp-subtext1: #b5bfe2;
+  --ctp-subtext0: #a5adce;
+  --ctp-overlay2: #949cbb;
+  --ctp-overlay1: #838ba7;
+  --ctp-overlay0: #737994;
+  --ctp-surface2: #626880;
+  --ctp-surface1: #51576d;
+  --ctp-surface0: #414559;
+  --ctp-base: #303446;
+  --ctp-mantle: #292c3c;
+  --ctp-crust: #232634;
+}
+/* CATPPUCCIN CSS - Frappé END */
+
+body {
+  background-color: var(--ctp-base);
+  color: var(--ctp-text);
+}
+
+a {
+  color: var(--ctp-text);
+}
+
+a:hover {
+  color: var(--ctp-subtext0);
+}
+
+#nav__github {
+  background-color: var(--ctp-mauve);
+  color: var(--ctp-base);
+}
+
+#nav__github:hover {
+  background-color: var(--ctp-red);
+  color: var(--ctp-base);
+}
+
+table,
+th,
+td {
+  border: 1px solid var(--ctp-surface0);
+}
+
+table {
+  background-color: var(--ctp-mantle);
+}
